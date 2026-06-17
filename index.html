@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Audiology at Home — Explore & test your hearing</title>
+  <meta name="description" content="A detailed, educational, browser-based hearing-test suite that mirrors what audiologists do: pure-tone audiometry, masking, speech-in-noise, tinnitus matching and more. For learning, not diagnosis." />
+  <meta name="theme-color" content="#0a0f1c" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👂</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;850&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=0.1.0" />
+</head>
+<body>
+  <div id="app">
+    <header id="app-header"></header>
+    <main id="app-main"></main>
+  </div>
+
+  <noscript>
+    <p style="padding:40px;text-align:center;color:#e8eefb">Audiology at Home needs JavaScript and the Web Audio API. Please enable JavaScript in your browser.</p>
+  </noscript>
+
+  <!-- core (order matters: data → util → audio → audiogram → app shell → screens) -->
+  <!-- ?v= cache-busting: bump alongside the version in package.json / app.js on each release -->
+  <script src="js/data.js?v=0.1.0"></script>
+  <script src="js/util.js?v=0.1.0"></script>
+  <script src="js/audio.js?v=0.1.0"></script>
+  <script src="js/audiogram.js?v=0.1.0"></script>
+  <script src="js/app.js?v=0.1.0"></script>
+  <!-- screen modules register onto AAH.app -->
+  <script src="js/tests.js?v=0.1.0"></script>
+  <script src="js/speech.js?v=0.1.0"></script>
+  <script src="js/results.js?v=0.1.0"></script>
+  <script src="js/extras.js?v=0.1.0"></script>
+  <!-- boot -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        window.AAH.app.init();
+      } catch (e) {
+        console.error(e);
+        document.getElementById('app-main').innerHTML =
+          '<div style="padding:40px;text-align:center">Something went wrong starting the app. Check the browser console.</div>';
+      }
+    });
+  </script>
+</body>
+</html>

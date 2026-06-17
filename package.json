@@ -1,0 +1,11 @@
+{
+  "name": "audiology-at-home",
+  "version": "0.1.0",
+  "description": "An educational, browser-based hearing-test suite that mirrors what audiologists do — pure-tone audiometry, masking, speech-in-noise, tinnitus matching and more. For learning, not diagnosis.",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8123"
+  },
+  "keywords": ["audiology", "hearing test", "audiogram", "pure-tone", "web-audio", "educational"],
+  "license": "MIT"
+}
